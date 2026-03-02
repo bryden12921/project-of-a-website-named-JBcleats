@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JBcleats – elite football cleats | Nike, adidas, Puma</title>
+    <!-- modern fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f8fe;
+            color: #0a1c2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* glassmorphism & modern effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 40, 80, 0.25);
+        }
+
+        /* sticky header */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,60,120,0.1);
+            padding: 0.8rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b2e4a, #1f5990);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e3f60;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover { color: #cc4e00; }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: #132e48;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #f15a24;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+        }
+
+        /* hero with parallax effect (pure css) */
+        .hero {
+            background: linear-gradient(115deg, #ffffff 0%, #e4f0ff 100%);
+            padding: 3rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M20,20 Q40,5 60,20 Q80,35 60,50 Q40,65 20,50 Q5,35 20,20" fill="none" stroke="%231d4e7a" stroke-width="0.8"/></svg>');
+            background-size: 180px;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+        .hero-text {
+            flex: 1 1 350px;
+        }
+        .hero-text h2 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(to right, #0a263b, #2d5782);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cta-gradient {
+            background: linear-gradient(95deg, #ff6b00, #e65a00);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 15px 25px -8px rgba(230, 90, 0, 0.4);
+            margin-top: 2rem;
+        }
+        .cta-gradient:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 22px 30px -8px #e65a00;
+        }
+
+        /* approval badge */
+        .rwa-badge {
+            background: #002b44;
+            color: #ffdcb5;
+            padding: 0.4rem 1.8rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 600;
+            border: 1px solid #fdac53;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        /* filter bar modern */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            align-items: center;
+            background: white;
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            margin: 2.5rem 0 1.5rem;
+            box-shadow: 0 8px 22px -10px #20568b33;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .filter-group select, .filter-group input {
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #bdd3ec;
+            background: #f3f9ff;
+            font-weight: 500;
+        }
+
+        /* product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .product-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem 1.2rem 1.8rem;
+            transition: all 0.3s cubic-bezier(0.1, 0.7, 0.3, 1);
+            box-shadow: 0 10px 24px -12px #103458;
+            border: 1px solid #e5f0ff;
+            cursor: pointer;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 40px -18px #022b50;
+            border-color: #ffb882;
+        }
+        .product-image {
+            font-size: 5rem;
+            text-align: center;
+            color: #153f64;
+            transition: 0.2s;
+        }
+        .product-card:hover .product-image {
+            transform: rotate(3deg) scale(1.05);
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .product-brand {
+            color: #f15a24;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #002d5a;
+            margin: 0.5rem 0;
+        }
+        .add-to-cart {
+            background: linear-gradient(to right, #0b3a5f, #1d4f7c);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .add-to-cart:hover {
+            background: #e65a00;
+        }
+
+        /* quick view modal (glass) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,20,40,0.6);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 3rem;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 30px 60px #001e39;
+            border: 1px solid white;
+        }
+
+        /* cart sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: -10px 0 35px -10px #001e3b;
+            transition: right 0.4s ease;
+            padding: 2rem 1.5rem;
+            z-index: 2001;
+            border-left: 2px solid #f0f6ff;
+            overflow-y: auto;
+        }
+        .cart-sidebar.active {
+            right: 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.2rem 0;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #adc9f0;
+        }
+
+        /* page sections (about, contact) initially hidden */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        .page-section.active-page {
+            display: block;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* footer */
+        .footer {
+            background: #0f263b;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer a { color: #b3d6ff; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            .nav-links { gap: 1rem; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+        }
+
+        .social-icons i { font-size: 1.7rem; margin-right: 1rem; color: #f1f9ff; }
+
+        .sticky-cart {
+            position: fixed; bottom: 25px; right: 25px;
+            background: #f15a24; color: white; width: 65px; height: 65px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; box-shadow: 0 15px 30px #f15a24; cursor: pointer;
+            z-index: 1500; transition: 0.2s;
+        }
+        .sticky-cart:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <!-- sticky header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo"><h1>JBcleats</h1></div>
+            <div class="nav-links">
+                <a href="#" class="nav-page" data-page="home">Home</a>
+                <a href="#" class="nav-page" data-page="catalog">Catalog</a>
+                <a href="#" class="nav-page" data-page="about">About</a>
+                <a href="#" class="nav-page" data-page="contact">Contact</a>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- floating cart button -->
+    <div class="sticky-cart" id="stickyCart"><i class="fas fa-shopping-cart"></i></div>
+
+    <!-- main content with pages -->
+    <main id="main-content">
+        <!-- HOME PAGE (visible by default) -->
+        <section id="home-page" class="page-section active-page">
+            <div class="hero">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <div class="rwa-badge"><i class="fas fa-check-circle"></i> Rwanda National Sports · approved</div>
+                        <h2>premium football cleats <br> for champions</h2>
+                        <div style="display: flex; gap: 2rem; font-size: 2rem; margin: 1.5rem 0 0.5rem;">
+                            <i class="fab fa-nike"></i> <i class="fab fa-adidas"></i> <i class="fab fa-puma"></i>
+                        </div>
+                        <button class="cta-gradient" onclick="switchPage('catalog')"><i class="fas fa-bolt"></i> shop now</button>
+                    </div>
+                    <div class="hero-image glass-card" style="padding: 2rem; text-align: center;">
+                        <i class="fas fa-futbol" style="font-size: 5rem; color: #004680;"></i>
+                        <div style="font-size: 3rem; word-spacing: 1rem;"><i class="fas fa-shoe-prints"></i> <i class="fas fa-star"></i></div>
+                        <p>Nike Mercurial · Adidas Predator · Puma Ultra</p>
+                    </div>
+                </div>
+            </div>
+            <!-- featured brands / newsletter signup (CTA) -->
+            <div class="container" style="margin: 2rem auto;">
+                <div class="glass-card" style="padding: 2.5rem; text-align: center;">
+                    <h3 style="font-size: 2rem;">🔥 get exclusive deals</h3>
+                    <p style="margin-bottom: 1.5rem;">subscribe for new cleat drops & offers</p>
+                    <div style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto;">
+                        <input type="email" placeholder="your email" style="flex:2; padding: 1rem; border-radius: 60px; border: 1px solid #ccc;">
+                        <button class="cta-gradient" style="margin:0; padding: 1rem 2rem;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATALOG PAGE -->
+        <section id="catalog-page" class="page-section">
+            <div class="container">
+                <h2 style="font-size: 2.8rem; margin: 1.5rem 0 0.5rem;">football cleats <span style="color:#f15a24;">catalog</span></h2>
+                <!-- modern filter bar -->
+                <div class="filter-bar">
+                    <div class="filter-group"><label>Brand:</label> 
+                        <select id="brandFilter"><option value="all">all</option><option value="nike">Nike</option><option value="adidas">adidas</option><option value="puma">Puma</option></select>
+                    </div>
+                    <div class="filter-group"><label>Price max (RWF):</label> 
+                        <input type="range" id="priceRange" min="50" max="350" value="350" step="5"> <span id="priceDisplay">350k</span>
+                    </div>
+                    <div class="filter-group"><label>Size:</label>
+                        <select id="sizeFilter"><option value="all">all</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option></select>
+                    </div>
+                </div>
+                <!-- product grid inject via js -->
+                <div id="productGridContainer" class="product-grid"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about-page" class="page-section">
+            <div class="container" style="padding: 3rem 1rem;">
+                <div class="glass-card" style="padding: 3rem;">
+                    <h2 style="font-size: 3rem;">about JBcleats</h2>
+                    <div class="rwa-badge" style="margin:1rem 0;"><i class="fas fa-stamp"></i> approved by Rwanda National Sports</div>
+                    <p style="font-size: 1.2rem; max-width: 750px;">We supply elite football cleats from Nike, adidas and Puma directly to Rwandan clubs and players. Our mission: equip every athlete with professional-grade gear. JBcleats is officially recognized by the Rwanda National Sports Council (license #RWA/SP/24/JB09).</p>
+                    <p style="margin-top: 2rem;"><i class="fas fa-envelope"></i> brydenjoel0@gmail.com &nbsp;&nbsp; <i class="fas fa-phone"></i> 0793691223</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact-page" class="page-section">
+            <div class="container" style="padding: 3rem 1rem;">
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <h2>contact us</h2>
+                    <p style="margin: 1rem 0;"><i class="fas fa-envelope"></i> brydenjoel0@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> 0793691223 (WhatsApp available)</p>
+                    <p><i class="fas fa-map-pin"></i> Kigali, Remera - JBcleats hub</p>
+                    <hr style="margin:2rem 0; border-color:#cee3ff;">
+                    <h3>or send a quick message</h3>
+                    <input type="text" placeholder="your name" style="width:100%; padding:1rem; margin:0.5rem 0; border-radius: 50px; border:1px solid #b3d3ff;">
+                    <input type="email" placeholder="your email" style="width:100%; padding:1rem; margin:0.5rem 0; border-radius: 50px;">
+                    <textarea placeholder="message" style="width:100%; padding:1rem; border-radius: 30px;" rows="3"></textarea>
+                    <button class="cta-gradient" style="margin-top:1rem;">send message</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- quick view modal -->
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <!-- cart sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <h2>your cart <i class="fas fa-times" style="float:right; cursor:pointer;" id="closeCart"></i></h2>
+        <div id="cartItems"></div>
+        <div style="font-weight:800; margin:2rem 0;">Total: RWF <span id="cartTotal">0</span></div>
+        <button class="cta-gradient" style="width:100%;">checkout (demo)</button>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+                <div><h4>JBcleats</h4><p>official supplier since 2024</p></div>
+                <div><h4>links</h4><a href="#" class="nav-page" data-page="home">Home</a> · <a href="#" class="nav-page" data-page="catalog">Catalog</a> · <a href="#" class="nav-page" data-page="about">About</a></div>
+                <div><h4>contact</h4><p><i class="fas fa-envelope"></i> brydenjoel0@gmail.com</p><p><i class="fas fa-phone"></i> 0793691223</p></div>
+                <div class="social-icons"><h4>follow</h4><i class="fab fa-instagram"></i> <i class="fab fa-tiktok"></i> <i class="fab fa-facebook"></i></div>
+            </div>
+            <hr style="border-color:#2e4d70; margin:2rem 0 1rem;">
+            <p style="text-align:center;">© 2026 JBcleats – approved by Rwanda National Sports. All rights reserved. <a href="#">terms</a> · <a href="#">privacy</a></p>
+        </div>
+    </footer>
+
+    <!-- javascript: full interactivity, filters, cart, pages -->
+    <script>
+        // product data (nike, adidas, puma cleats)
+        const products = [
+            { id:1, name:'Mercurial Superfly 9', brand:'nike', price:245, size:[40,41,42,43], icon:'fa-bolt', imgIcon:'fa-bolt' },
+            { id:2, name:'Phantom GX Elite', brand:'nike', price:210, size:[41,42,44], icon:'fa-shield-alt' },
+            { id:3, name:'Predator Edge .3', brand:'adidas', price:219, size:[40,41,42,43,44], icon:'fa-paw' },
+            { id:4, name:'X Speedportal.1', brand:'adidas', price:198, size:[40,42,43], icon:'fa-rocket' },
+            { id:5, name:'Ultra Ultimate', brand:'puma', price:199, size:[41,42,43,44], icon:'fa-feather' },
+            { id:6, name:'Future Z 1.4', brand:'puma', price:189, size:[40,41,42], icon:'fa-meteor' }
+        ];
+
+        let cart = [];
+        let currentPage = 'home';
+
+        // render products with filters
+        function renderProducts() {
+            const brand = document.getElementById('brandFilter')?.value || 'all';
+            const maxPrice = parseInt(document.getElementById('priceRange')?.value || '350');
+            const size = document.getElementById('sizeFilter')?.value || 'all';
+            const container = document.getElementById('productGridContainer');
+            if(!container) return;
+            let filtered = products.filter(p => (brand === 'all' || p.brand === brand) && p.price <= maxPrice);
+            if (size !== 'all') filtered = filtered.filter(p => p.size.includes(parseInt(size)));
+
+            container.innerHTML = filtered.map(p => `
+                <div class="product-card" data-id="${p.id}">
+                    <div class="product-image"><i class="fas ${p.icon}"></i></div>
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-brand">${p.brand.toUpperCase()}</div>
+                    <div class="product-price">RWF ${p.price}k</div>
+                    <button class="add-to-cart" onclick="addToCart(${p.id}, '${p.name}', ${p.price})">➕ Add to cart</button>
+                    <small style="display:block; margin-top:6px;" onclick="quickView(${p.id})">🔍 quick view</small>
+                </div>
+            `).join('');
+            document.getElementById('priceDisplay') && (document.getElementById('priceDisplay').innerText = maxPrice + 'k');
+        }
+
+        // quick view modal
+        window.quickView = function(id) {
+            const p = products.find(p => p.id === id);
+            if (!p) return;
+            document.getElementById('modalContent').innerHTML = `
+                <h2>${p.name}</h2><p><i class="fas ${p.icon}" style="font-size:4rem;"></i></p>
+                <p>brand: ${p.brand}</p><p>available sizes: ${p.size.join(', ')}</p>
+                <p class="product-price">RWF ${p.price}k</p><button class="add-to-cart" onclick="addToCart(${p.id},'${p.name}',${p.price})">add to cart</button>
+                <br><button onclick="document.getElementById('quickViewModal').style.display='none'" style="margin-top:1rem;">close</button>
+            `;
+            document.getElementById('quickViewModal').style.display = 'flex';
+        };
+
+        // add to cart
+        window.addToCart = function(id, name, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ id, name, price, qty:1 });
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+            document.getElementById('cartTotal').innerText = total + 'k';
+            document.getElementById('cartCount').innerText = cart.reduce((acc,i)=>acc+i.qty,0);
+            if (cartItemsDiv) {
+                cartItemsDiv.innerHTML = cart.map(item => `
+                    <div class="cart-item">${item.name} x${item.qty} <br> RWF ${item.price*item.qty}k <i class="fas fa-trash" onclick="removeFromCart(${item.id})"></i></div>
+                `).join('');
+            }
+        }
+        window.removeFromCart = (id) => { cart = cart.filter(i => i.id !== id); updateCartUI(); };
+
+        // page switching
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
+            document.getElementById(pageId + '-page').classList.add('active-page');
+            currentPage = pageId;
+            if (pageId === 'catalog') renderProducts();
+        }
+        document.querySelectorAll('.nav-page').forEach(link => {
+            link.addEventListener('click', (e) => { e.preventDefault(); switchPage(link.dataset.page); });
+        });
+
+        // cart sidebar
+        const cartIcon = document.getElementById('cartIcon');
+        const stickyCart = document.getElementById('stickyCart');
+        const cartSidebar = document.getElementById('cartSidebar');
+        function openCart() { cartSidebar.classList.add('active'); }
+        cartIcon?.addEventListener('click', openCart);
+        stickyCart?.addEventListener('click', openCart);
+        document.getElementById('closeCart').addEventListener('click', ()=> cartSidebar.classList.remove('active'));
+
+        // modal close on background click
+        window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+
+        // filter listeners
+        window.addEventListener('load', () => {
+            renderProducts();
+            document.getElementById('brandFilter')?.addEventListener('change', renderProducts);
+            document.getElementById('priceRange')?.addEventListener('input', renderProducts);
+            document.getElementById('sizeFilter')?.addEventListener('change', renderProducts);
+        });
+
+        // also call renderProducts when catalog becomes active
+        const observer = new MutationObserver(() => { if (currentPage === 'catalog') renderProducts(); });
+        observer.observe(document.getElementById('catalog-page'), { attributes: true });
+    </script>
+</body>
+</html>
